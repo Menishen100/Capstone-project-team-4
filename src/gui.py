@@ -258,7 +258,7 @@ class SteganalysisGUI:
             filetypes=[
                 (
                     "Image files",
-                    "*.png *.jpg *.jpeg *.bmp *.tif *.tiff",
+                    "*.png",
                 ),
                 (
                     "All files",
