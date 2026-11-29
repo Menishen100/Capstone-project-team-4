@@ -32,6 +32,11 @@ def load_image(image_path: str | Path) -> np.ndarray:
         raise FileNotFoundError(f"Image file not found: {path}")
 
     with Image.open(path) as opened_image:
+        if opened_image.format != "PNG":
+            raise ValueError(
+                "Unsupported image format. Only PNG images are supported."
+            )
+        
         image = (
             opened_image.copy()
             if opened_image.mode in SUPPORTED_MODES
